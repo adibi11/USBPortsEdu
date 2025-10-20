@@ -3,28 +3,31 @@ using System.IO.Ports;
 using System.Linq;
 using System.Management;
 using System.Threading;
+using USBPortsEdu;
 
 class Program
 {
     static void Main()
     {
-        //Get the COM ports that contain "Telit" or "Modem" in their name
-        var ports = FindComPortsByNameContains(new[] { "Telit", "Modem" });
-        if (ports.Length == 0) ports = SerialPort.GetPortNames(); // fallback
+       // Get the COM ports that contain "Telit" or "Modem" in their name
+       // var ports = FindComPortsByNameContains(new[] { "Telit", "Modem" });
+        //if (ports.Length == 0) ports = SerialPort.GetPortNames(); // fallback
 
-        foreach (var port in ports.Distinct())
-        {
-            Console.WriteLine($"\n=== Testing {port} ===");
+        //foreach (var port in ports.Distinct())
+        //{
+            //Console.WriteLine($"\n=== Testing {port} ===");
             //You can add your suspected baud rates and handshake settings here
             //Test the port with different baud rates and handshake settings
 
-            
+
+
             //TestPort(port, 115200, useRtsCts: false);
             //TestPort(port, 115200, useRtsCts: true);
 
-            TestPort(port, 19200, useRtsCts: false);
-            TestPort(port, 19200, useRtsCts: true);
-        }
+            //TestPort(port, 19200, useRtsCts: false);
+            //TestPort(port, 19200, useRtsCts: true);
+        //}
+        TelitTester.Run();
     }
     // <summary>
     /// Tests a serial port with the specified baud rate and handshake settings.
@@ -41,7 +44,7 @@ class Program
             NewLine = "\r\n",
             Encoding = System.Text.Encoding.ASCII
         };
-        if (!useRtsCts) sp.RtsEnable = true; // לא נוגעים ב-RTS כשHandshake=RequestToSend
+        if (!useRtsCts) sp.RtsEnable = true; 
 
         try
         {
@@ -66,8 +69,8 @@ class Program
                 Console.WriteLine("No response to ATR.");
             }
             ScanSRegisters(sp,
-                 specific: new[] { 200, 206, 252 },   // קודם ננסה את המוכרים מהמערכת שלך
-                 rangeStart: 0,                       // ואח"כ נסרוק טווח רחב
+                 specific: new[] { 200, 206, 252 },  
+                 rangeStart: 0,                       
                  rangeEnd: 300,
                  perQueryWaitMs: 180);
             // 3) Send some AT commands to check the modem status
@@ -118,7 +121,7 @@ class Program
         }
     }
 
-    // קורא בבקים קצרים עד שאין יותר נתונים או שהגיע timeout קטן פנימי
+
     static string ReadUntilIdle(SerialPort sp, int settleMs)
     {
         var sb = new System.Text.StringBuilder();
@@ -194,19 +197,19 @@ class Program
                 sp.DiscardInBuffer();
                 sp.Write(cmd);
 
-                // קורא עד שהקו "שקט" מעט, כדי לתפוס גם תגובה בלי \n
+
                 var resp = ReadUntilIdle(sp, waitMs);
                 if (string.IsNullOrWhiteSpace(resp)) return;
 
                 var vis = Visible(resp);
 
-                // מסננים דברים שאין בהם מידע (ERROR או ריק)
+                
                 if (vis.IndexOf("ERROR", StringComparison.OrdinalIgnoreCase) >= 0) return;
 
-                // מדפיסים רק אם יש באמת תשובה "עניינית"
+
                 Console.WriteLine($"ATS{sNum}? -> {vis}");
             }
-            catch { /* מתעלמים משגיאה נקודתית וממשיכים לסרוק */ }
+            catch {  }
         }
     }
 

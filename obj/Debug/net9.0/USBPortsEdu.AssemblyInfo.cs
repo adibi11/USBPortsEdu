@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("USBPortsEdu")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+48f6c657c75ff0bae8a77290fe9afd1874e966ee")]
 [assembly: System.Reflection.AssemblyProductAttribute("USBPortsEdu")]
 [assembly: System.Reflection.AssemblyTitleAttribute("USBPortsEdu")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
